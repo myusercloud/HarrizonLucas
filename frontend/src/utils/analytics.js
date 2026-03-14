@@ -1,9 +1,9 @@
 // analytics.js
-export const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; // replace with your GA4 ID
+import { APP_CONFIG } from "../lib/config";
 
 export const pageview = (url) => {
   if (!window.gtag) return;
-  window.gtag("config", GA_MEASUREMENT_ID, {
+  window.gtag("config", APP_CONFIG.gaMeasurementId, {
     page_path: url,
   });
 };

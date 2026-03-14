@@ -1,9 +1,9 @@
 // src/pages/Admin.jsx
 import { useState, useEffect } from "react";
-import Sidebar from "../components/Sidebar";
-import ProjectManager from "../components/ProjectManager";
-import GalleryManager from "../components/GalleryManager";
-import Settings from "../components/Settings";
+import Sidebar from "../components/admin/Sidebar";
+import ProjectManager from "../sections/admin/ProjectManager";
+import GalleryManager from "../sections/admin/GalleryManager";
+import Settings from "../sections/admin/Settings";
 
 const Admin = () => {
     const [active, setActive] = useState("Projects");

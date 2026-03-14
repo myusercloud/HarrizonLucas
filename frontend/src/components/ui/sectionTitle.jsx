@@ -1,24 +1,12 @@
-import { motion } from "framer-motion";
+import React from "react";
 
-const SectionTitle = ({ title }) => {
+export default function SectionTitle({ title, subtitle }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="flex items-center gap-4 mb-12 justify-start"
-    >
-      {/* Title Text */}
-      <h2 className="text-3xl md:text-5xl font-bold text-lightText whitespace-nowrap">
-  {title}
-</h2>
-
-
-      {/* Decorative Line */}
-      <div className="hidden md:block h-[1px] flex-grow bg-lightText/20"></div>
-    </motion.div>
+    <div style={{ marginBottom: "2rem" }}>
+      <h2 style={{ fontSize: "2rem", fontWeight: "bold" }}>{title}</h2>
+      {subtitle && (
+        <p style={{ opacity: 0.7 }}>{subtitle}</p>
+      )}
+    </div>
   );
-};
-
-export default SectionTitle;
+}

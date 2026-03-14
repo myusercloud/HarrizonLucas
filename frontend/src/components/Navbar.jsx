@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link as ScrollLink } from "react-scroll";
 import { FiMenu, FiX } from "react-icons/fi";
+import ThemeToggle from "./ui/ThemeToggle";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -21,18 +22,30 @@ const Navbar = () => {
   return (
     <nav
       role="navigation"
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-        scrolled ? " backdrop-blur-lg shadow-md" : "bg-transparent"
+      className={`fixed top-0 w-full z-40 transition-all duration-500 ${
+        scrolled
+          ? "backdrop-blur-lg bg-background/60 border-b border-border/60"
+          : "bg-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-3 sm:py-4">
         {/* Logo */}
-        <div className="text-accent font-extrabold text-xl cursor-pointer select-none">
-          HM
+        <div className="flex items-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-accent/40 bg-accent/10 text-accent text-sm font-bold">
+            HL
+          </div>
+          <div className="hidden sm:flex flex-col leading-tight">
+            <span className="text-xs uppercase tracking-[0.18em] text-lightText/60">
+              Portfolio
+            </span>
+            <span className="text-sm font-medium text-lightText/90">
+              Harrizon Lucas
+            </span>
+          </div>
         </div>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex space-x-10 text-lightText font-medium">
+        <div className="hidden md:flex items-center gap-8 text-xs font-medium text-lightText/80">
           {navItems.map((item) => (
             <ScrollLink
               key={item.id}
@@ -41,27 +54,31 @@ const Navbar = () => {
               spy={true}
               offset={-80}
               duration={600}
-              activeClass="text-accent border-b-2 border-accent"
-              className="cursor-pointer hover:text-accent transition-colors"
+              activeClass="text-accent border-b border-accent"
+              className="cursor-pointer pb-0.5 hover:text-accent transition-colors"
             >
               {item.label}
             </ScrollLink>
           ))}
         </div>
 
-        {/* Mobile Toggle */}
-        <div className="md:hidden">
-          {menuOpen ? (
-            <FiX
-              onClick={() => setMenuOpen(false)}
-              className="text-lightText text-2xl cursor-pointer"
-            />
-          ) : (
-            <FiMenu
-              onClick={() => setMenuOpen(true)}
-              className="text-lightText text-2xl cursor-pointer"
-            />
-          )}
+        {/* Right side: theme toggle + mobile menu */}
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+
+          <div className="md:hidden">
+            {menuOpen ? (
+              <FiX
+                onClick={() => setMenuOpen(false)}
+                className="text-lightText text-2xl cursor-pointer"
+              />
+            ) : (
+              <FiMenu
+                onClick={() => setMenuOpen(true)}
+                className="text-lightText text-2xl cursor-pointer"
+              />
+            )}
+          </div>
         </div>
       </div>
 
