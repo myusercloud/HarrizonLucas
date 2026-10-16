@@ -34,7 +34,7 @@ const Skills = () => {
           {groups.map((group) => (
             <div
               key={group.label}
-              className="rounded-2xl border border-gray-800 bg-gray-900/40 p-6 shadow-soft"
+              className="rounded-2xl border border-border bg-card p-6 shadow-soft"
             >
               <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-lightText/60">
                 {group.label}

@@ -36,7 +36,7 @@ const About = () => {
         {/* SNAPSHOT (GRID) */}
         <MotionFadeIn
           direction="right"
-          className="bg-gray-900/40 p-8 rounded-2xl border border-gray-700 shadow-lg backdrop-blur-md"
+          className="bg-card p-8 rounded-2xl border border-border shadow-lg backdrop-blur-md"
         >
           <h3 className="text-xl font-semibold text-lightText mb-6 ">
             Quick Snapshot — What Harrizon Does

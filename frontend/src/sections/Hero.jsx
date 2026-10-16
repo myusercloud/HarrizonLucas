@@ -4,14 +4,14 @@ import { FiArrowUpRight, FiMail } from "react-icons/fi";
 import heroImage2 from "../assets/myimage.jpg";
 import Button from "../components/ui/Button";
 
-const Hero = () => {
-  const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Projects", href: "#projects" },
-    { name: "Tech Stack", href: "#TechStack" },
-    { name: "Contact", href: "#contact" },
-  ];
+const navLinks = [
+  { name: "About", href: "#about" },
+  { name: "Projects", href: "#projects" },
+  { name: "Tech Stack", href: "#TechStack" },
+  { name: "Contact", href: "#contact" },
+];
 
+const Hero = () => {
   const [active, setActive] = useState("");
 
   // Scroll-based active tracking
@@ -30,7 +30,7 @@ const Hero = () => {
     window.addEventListener("scroll", handleScroll);
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [navLinks]);
+  }, []);
 
   return (
     <section

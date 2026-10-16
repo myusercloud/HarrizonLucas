@@ -12,7 +12,7 @@ export const FeaturedProjectCard = ({ project, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ delay: index * 0.08, duration: 0.5, ease: "easeOut" }}
-      className="group relative overflow-hidden rounded-2xl border border-gray-800/80 bg-gradient-to-br from-gray-900/80 via-gray-900/60 to-gray-900/20 shadow-soft hover:shadow-accent/30 hover:-translate-y-1.5 transition-all duration-300"
+      className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card/80 to-card/40 shadow-soft hover:shadow-accent/30 hover:-translate-y-1.5 transition-all duration-300"
     >
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-6 p-6 md:p-8">
         {/* Text content */}
@@ -95,9 +95,9 @@ export const FeaturedProjectCard = ({ project, index }) => {
         {/* Thumbnail */}
         <div className="relative">
           {project.image && (
-            <div className="relative h-40 md:h-full rounded-xl overflow-hidden border border-gray-800/70 bg-gray-900/60">
+            <div className="relative h-40 md:h-full rounded-xl overflow-hidden border border-border bg-card">
               <img
-                src={`http://localhost:5000${project.image}`}
+                src={project.image}
                 alt={project.title}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -120,12 +120,12 @@ export const ProjectCard = ({ project, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ delay: index * 0.04, duration: 0.4, ease: "easeOut" }}
-      className="group flex flex-col rounded-xl border border-gray-800/80 bg-gray-900/60 p-5 hover:border-accent/50 hover:-translate-y-1 hover:shadow-accent/20 transition-all duration-300"
+      className="group flex flex-col rounded-xl border border-border bg-card p-5 hover:border-accent/50 hover:-translate-y-1 hover:shadow-accent/20 transition-all duration-300"
     >
       {project.image && (
-        <div className="mb-4 overflow-hidden rounded-lg border border-gray-800/70">
+        <div className="mb-4 overflow-hidden rounded-lg border border-border">
           <img
-            src={`http://localhost:5000${project.image}`}
+            src={project.image}
             alt={project.title}
             loading="lazy"
             className="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105"

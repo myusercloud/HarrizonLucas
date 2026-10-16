@@ -9,7 +9,7 @@ const CTASection = () => {
       <SectionTitle title="Let's Build Something Together" />
 
       <MotionFadeIn y={24}>
-        <div className="max-w-3xl rounded-3xl border border-accent/30 bg-gradient-to-br from-accent/10 via-gray-900/80 to-gray-900/40 p-8 shadow-accent">
+        <div className="max-w-3xl rounded-3xl border border-accent/30 bg-gradient-to-br from-accent/10 via-card/80 to-card/40 p-8 shadow-accent">
           <p className="text-lightText/80 text-base leading-relaxed">
             I enjoy working on products where engineering quality and user
             experience both matter. If you're hiring for a junior or internship

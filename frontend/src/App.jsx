@@ -1,10 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
-import Admin from "./pages/Admin";
 import { useEffect } from "react";
 import { pageview } from "./utils/analytics";
 
-// Component to track route changes
 function AnalyticsTracker() {
   const location = useLocation();
 
@@ -21,7 +19,6 @@ const App = () => {
       <AnalyticsTracker />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/admin" element={<Admin />} />
       </Routes>
     </Router>
   );

@@ -12,7 +12,7 @@ const ThemeToggle = () => {
       type="button"
       onClick={toggleTheme}
       aria-label="Toggle dark mode"
-      className="relative inline-flex h-9 w-16 items-center rounded-full border border-accent/40 bg-black/40 px-1 text-accent/90 shadow-soft hover:border-accent hover:bg-black/60 transition-colors"
+      className="relative inline-flex h-9 w-16 items-center rounded-full border border-accent/40 bg-foreground/10 px-1 text-accent/90 shadow-soft hover:border-accent hover:bg-foreground/20 transition-colors"
     >
       <AnimatePresence initial={false} mode="wait">
         <motion.div

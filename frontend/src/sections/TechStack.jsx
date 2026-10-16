@@ -6,7 +6,7 @@ import {
   SiPostgresql,
   SiJavascript,
   SiHtml5,
-  SiCss3,
+  SiCss,
   SiTailwindcss,
 } from "react-icons/si";
 import SectionTitle from "../components/ui/SectionTitle";
@@ -20,7 +20,7 @@ const techs = [
   { icon: FaPython, color: "text-[#3776AB]", name: "Python" },
   { icon: SiJavascript, color: "text-[#F7DF1E]", name: "JavaScript" },
   { icon: SiHtml5, color: "text-[#E34C26]", name: "HTML5" },
-  { icon: SiCss3, color: "text-[#264DE4]", name: "CSS3" },
+  { icon: SiCss, color: "text-[#264DE4]", name: "CSS3" },
   { icon: FaGitAlt, color: "text-[#F34F29]", name: "Git" },
 ];
 
@@ -50,13 +50,13 @@ const TechStack = () => {
                 visible: { opacity: 1, y: 0 },
               }}
               className="flex flex-col items-center p-4 
-              bg-gray-900/40 backdrop-blur-md border border-gray-700 
+              bg-card backdrop-blur-md border border-border 
               rounded-xl shadow-lg hover:shadow-xl 
               hover:-translate-y-2 transition-all duration-300"
               aria-label={tech.name}
             >
               <IconComp size={40} className={tech.color} />
-              <p className="mt-3 text-sm font-medium text-gray-100">
+              <p className="mt-3 text-sm font-medium text-foreground">
                 {tech.name}
               </p>
             </motion.div>

@@ -84,7 +84,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden bg-dark2/95 backdrop-blur-lg text-lightText flex flex-col items-center py-6 space-y-6 transition-all">
+        <div className="md:hidden bg-background/95 backdrop-blur-lg text-lightText flex flex-col items-center py-6 space-y-6 transition-all">
           {navItems.map((item) => (
             <ScrollLink
               key={item.id}

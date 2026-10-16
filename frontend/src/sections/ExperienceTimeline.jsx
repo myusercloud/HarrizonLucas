@@ -40,13 +40,13 @@ const ExperienceTimeline = () => {
       <SectionTitle title="Experience & Timeline" />
 
       <div className="relative max-w-3xl">
-        <div className="absolute left-[10px] top-2 bottom-2 w-px bg-gradient-to-b from-accent/40 via-gray-700 to-transparent" />
+        <div className="absolute left-[10px] top-2 bottom-2 w-px bg-gradient-to-b from-accent/40 via-border to-transparent" />
 
         <div className="space-y-8">
           {items.map((item, index) => (
             <MotionFadeIn key={item.title} y={24} delay={index * 0.06}>
               <div className="relative pl-10">
-                <div className="absolute left-0 top-1 h-3 w-3 -translate-x-1/2 rounded-full border border-accent bg-gray-950" />
+                <div className="absolute left-0 top-1 h-3 w-3 -translate-x-1/2 rounded-full border border-accent bg-background" />
                 <p className="text-xs font-mono uppercase tracking-[0.18em] text-lightText/50">
                   {item.period} · {item.type}
                 </p>

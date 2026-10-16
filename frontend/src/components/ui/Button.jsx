@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-import PropTypes from "prop-types";
 
 const Button = ({
   children,
@@ -55,16 +54,6 @@ const Button = ({
       {content}
     </motion.button>
   );
-};
-
-Button.propTypes = {
-  children: PropTypes.node.isRequired,
-  href: PropTypes.string,
-  variant: PropTypes.oneOf(["solid", "outline"]),
-  onClick: PropTypes.func,
-  icon: PropTypes.elementType,
-  className: PropTypes.string,
-  delay: PropTypes.number,
 };
 
 export default Button;

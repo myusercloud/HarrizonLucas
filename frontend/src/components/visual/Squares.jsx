@@ -3,9 +3,9 @@ import { useRef, useEffect } from "react";
 const Squares = ({
   direction = "right",
   speed = 0.6,
-  borderColor = "rgba(255,255,255,0.05)",
+  borderColor,
   squareSize = 40,
-  hoverFillColor = "rgba(255,255,255,0.05)",
+  hoverFillColor,
 }) => {
   const canvasRef = useRef(null);
   const requestRef = useRef(null);
@@ -32,6 +32,15 @@ const Squares = ({
     const drawGrid = () => {
       if (!ctx) return;
 
+      const isDark = document.documentElement.classList.contains("dark");
+      const gridColor =
+        borderColor ||
+        (isDark ? "rgba(255,255,255,0.05)" : "rgba(15,23,42,0.06)");
+      const hoverColor =
+        hoverFillColor ||
+        (isDark ? "rgba(255,255,255,0.05)" : "rgba(15,23,42,0.05)");
+      const vignetteColor = isDark ? "#060010" : "#e7eefb";
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const startX = Math.floor(gridOffset.current.x / squareSize) * squareSize;
@@ -47,11 +56,11 @@ const Squares = ({
             Math.floor((x - startX) / squareSize) === hoveredSquareRef.current.x &&
             Math.floor((y - startY) / squareSize) === hoveredSquareRef.current.y
           ) {
-            ctx.fillStyle = hoverFillColor;
+            ctx.fillStyle = hoverColor;
             ctx.fillRect(squareX, squareY, squareSize, squareSize);
           }
 
-          ctx.strokeStyle = borderColor;
+          ctx.strokeStyle = gridColor;
           ctx.strokeRect(squareX, squareY, squareSize, squareSize);
         }
       }
@@ -65,7 +74,7 @@ const Squares = ({
         Math.sqrt(canvas.width ** 2 + canvas.height ** 2) / 2
       );
       gradient.addColorStop(0, "rgba(0, 0, 0, 0)");
-      gradient.addColorStop(1, "#060010");
+      gradient.addColorStop(1, vignetteColor);
 
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
